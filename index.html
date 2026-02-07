@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sheep Puff With Reset + Footer Text</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 180px;
+      position: relative;
+    }
+
+    #wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    #sheep {
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    #puff {
+      position: absolute;
+      top: 40px;
+      left: 200px;   /* RIGHT side */
+      z-index: 1;    /* behind sheep */
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      font-size: 150px;
+    }
+
+    #resetBtn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 18px;
+      font-size: 20px;
+      cursor: pointer;
+      display: none; /* hidden until fart happens */
+    }
+
+    #footerText {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 20px;
+      color: gray;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="resetBtn">Reset</button>
+
+  <div id="wrapper">
+    <span id="puff">💨</span>
+    <span id="sheep">🐑</span>
+  </div>
+
+  <div id="footerText">don’t click three times</div>
+
+  <!-- SAFE, ROYALTY-FREE PIXABAY SOUND -->
+  <audio id="fartSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7aaa62b0a4.mp3?filename=freesound_community-fart-83471.mp3"></audio>
+
+  <script>
+    let clicks = 0;
+    const sheep = document.getElementById("sheep");
+    const puff = document.getElementById("puff");
+    const fartSound = document.getElementById("fartSound");
+    const resetBtn = document.getElementById("resetBtn");
+
+    sheep.addEventListener("click", () => {
+      clicks++;
+
+      if (clicks === 3) {
+        puff.style.opacity = 1;
+        fartSound.currentTime = 0;
+        fartSound.play();
+        resetBtn.style.display = "block";
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      clicks = 0;
+      puff.style.opacity = 0;
+      fartSound.pause();
+      fartSound.currentTime = 0;
+      resetBtn.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
